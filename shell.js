@@ -271,10 +271,12 @@ async function openDesk() {
 // ---- start, menu --------------------------------------------------------------------------------------------------------
 const say = (t, { pair = false, retry = false } = {}) => { $("sh-text").textContent = t; $("sh-pair").hidden = !pair; $("sh-retry").hidden = !retry; };
 export function readCode(t) {
-  const m = /^DESK1\.([A-Za-z0-9_-]+)$/.exec(t.replace(/\s+/g, ""));
+  const flat = t.replace(/\s+/g, ""), m = /DESK1\.([A-Za-z0-9_-]+)/.exec(flat);                // also with a word or a quote around it
+  if (!m) throw new Error(/(github_pat|ghp)_/.test(flat) ? "This is the GitHub key. It belongs in the Terminal on your Mac. The code for this box starts with DESK1."
+    : flat ? "This is not the pairing code: it starts with DESK1. On the Mac run: python3 -m desk.cloud code" : "The box is empty. Paste the code that starts with DESK1.");
   let c = null;
   try { c = JSON.parse(dec.decode(unb64(m[1]))); } catch { /* below */ }
-  if (!c || !/^[\w.-]+\/[\w.-]+$/.test(c.r || "") || !c.t || unb64(c.v || "").length !== 32 || unb64(c.c || "").length !== 32) throw new Error("This is not a complete pairing code. Copy it again on the Mac.");
+  if (!c || !/^[\w.-]+\/[\w.-]+$/.test(c.r || "") || !c.t || unb64(c.v || "").length !== 32 || unb64(c.c || "").length !== 32) throw new Error(`A part of the code is missing: ${flat.length} characters arrived. On the Mac run: python3 -m desk.cloud code`);
   return c;
 }
 async function pair(t) {
