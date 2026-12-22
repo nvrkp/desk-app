@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src https://api.github.com; manifest-src 'self'; worker-src 'self'; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0b1020">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Desk">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Desk</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="shell.css">
+<script type="module" src="shell.js"></script>
+</head>
+<body>
+<div id="sh-bar" class="sh-bar" hidden>
+  <button type="button" id="sh-state" class="sh-state" aria-haspopup="dialog"><i></i><span>Opening</span></button>
+</div>
+<main id="sh-start" class="sh-start">
+  <img src="icon-192.png" width="72" height="72" alt="">
+  <h1>Desk</h1>
+  <p id="sh-text" role="status">Opening.</p>
+  <form id="sh-pair" hidden>
+    <label for="sh-code">Pairing code from your Mac</label>
+    <textarea id="sh-code" rows="4" autocomplete="off" autocapitalize="off" spellcheck="false" required></textarea>
+    <button type="submit">Pair this phone</button>
+  </form>
+  <button type="button" id="sh-retry" hidden>Try again</button>
+</main>
+<dialog id="sh-menu" class="sh-menu" aria-labelledby="sh-mt">
+  <h2 id="sh-mt">This app</h2>
+  <p id="sh-about"></p>
+  <button type="button" data-do="refresh">Fetch the latest now</button>
+  <button type="button" data-do="passkey">Set up Face ID for approvals</button>
+  <button type="button" data-do="halt" class="bad">Stop the desk</button>
+  <button type="button" data-do="forget">Forget this phone</button>
+  <button type="button" data-do="close" class="plain">Close</button>
+</dialog>
+<dialog id="sh-ask" class="sh-menu" aria-labelledby="sh-at">
+  <h2 id="sh-at"></h2>
+  <p id="sh-ap"></p>
+  <button type="button" data-ans="yes" class="bad"></button>
+  <button type="button" data-ans="no" class="plain">Cancel</button>
+</dialog>
+<noscript>This app needs JavaScript.</noscript>
+</body>
+</html>

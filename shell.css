@@ -1,0 +1,28 @@
+:root { color-scheme: dark; }
+body { margin: 0; background: #0b1020; color: #e9eef6; font: 15px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; }
+[hidden] { display: none !important; }
+.sh-start { min-height: 100dvh; box-sizing: border-box; padding: 32px 24px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; text-align: center; }
+.sh-start img { border-radius: 16px; }
+.sh-start h1 { margin: 4px 0 0; font-size: 24px; }
+.sh-start p { margin: 0; max-width: 34ch; color: #9aa7c7; }
+.sh-start form { width: min(360px, 100%); margin-top: 12px; display: flex; flex-direction: column; gap: 10px; text-align: left; }
+.sh-start label { font-weight: 600; }
+.sh-start textarea { font: 16px/1.4 ui-monospace, Menlo, monospace; background: #121a33; color: inherit; border: 1px solid #5a6688; border-radius: 10px; padding: 10px; resize: none; }
+.sh-start button, .sh-menu button { min-height: 46px; padding: 0 16px; border: 1px solid #5a6688; border-radius: 10px; background: #1d3766; color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+.sh-bar { position: sticky; top: 0; z-index: 1500; background: #0b1020; padding: env(safe-area-inset-top) 0 0; border-bottom: 1px solid #1f2945; }
+.sh-state { width: 100%; min-height: 34px; padding: 4px 14px; display: flex; align-items: center; gap: 8px; background: none; border: 0; color: #b9c4de; font: inherit; font-size: 13px; text-align: left; cursor: pointer; }
+.sh-state span { flex: 1; }
+.sh-state::after { content: "Menu"; color: #8fb8f2; }
+.sh-state i { width: 8px; height: 8px; border-radius: 50%; background: #8590ad; flex: none; }
+.sh-state.ok i { background: #37b26c; }
+.sh-state.late { color: #ffd9a0; }
+.sh-state.late i { background: #f0a030; }
+.sh-menu { width: min(400px, calc(100vw - 32px)); box-sizing: border-box; background: #121a33; color: inherit; border: 1px solid #2e3a5e; border-radius: 16px; padding: 20px; }
+.sh-menu::backdrop { background: rgba(0, 0, 0, .6); }
+.sh-menu h2 { margin: 0 0 6px; font-size: 18px; }
+.sh-menu p { margin: 0 0 14px; color: #9aa7c7; white-space: pre-line; }
+.sh-menu button { display: block; width: 100%; margin-top: 8px; background: #17213f; }
+.sh-menu button.bad { background: #7d2420; }
+.sh-menu button.plain { background: none; }
+button:focus-visible, textarea:focus-visible { outline: 2px solid #6aa7f5; outline-offset: 2px; }
+body.is-open { display: flex; flex-direction: column; min-height: 100dvh; }
