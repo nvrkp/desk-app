@@ -62,7 +62,7 @@ async function gh(path, { method = "GET", body, raw = false, tag } = {}) {
   if (r.status === 304) return null;
   if (r.status === 401 || r.status === 403) throw new Refused(r.status === 401 ? "GitHub refused the key of this phone. It may have expired: pair again from the Mac." : "GitHub refused this for now.");
   if (r.status === 404 && raw) return undefined;
-  if (!r.ok) throw new Error("GitHub answered " + r.status);
+  if (!r.ok) throw Object.assign(new Error("GitHub answered " + r.status), { status: r.status });
   if (tag) etags[tag] = r.headers.get("ETag");
   return raw ? new Uint8Array(await r.arrayBuffer()) : r.status === 204 ? {} : r.json();
 }
@@ -207,7 +207,8 @@ async function command(kind, { path, body, approve } = {}) {
     } catch { throw new Error("Face ID was not confirmed. Nothing was sent."); }
     cmd.sig = { client: b64(a.response.clientDataJSON), auth: b64(a.response.authenticatorData), sig: b64(a.response.signature) };
   }
-  await gh(`/issues/${await inbox()}/comments`, { method: "POST", body: { body: await seal(me.cmd, "cmd", cmd) } });
+  const send = async () => gh(`/issues/${await inbox()}/comments`, { method: "POST", body: { body: await seal(me.cmd, "cmd", cmd) } });
+  try { await send(); } catch (e) { if (![404, 410].includes(e.status)) throw e; me.inbox = null; await send(); }       // the Mac made a new inbox
   if (kind === "hello") return { ok: true };
   if (ageOf(mac) > LATE_MS) { left.push(cmd.id); status(); return { ok: true, queued: true }; }          // it waits in the inbox until the Mac wakes; the Mac drops what got too old
   const ans = await new Promise((ok) => {
